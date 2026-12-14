@@ -1,0 +1,43 @@
+/* ===== Animations (all turned off for people who prefer reduced motion) ===== */
+
+/* Opening screen */
+.opening { position: fixed; inset: 0; z-index: 1000; background: linear-gradient(160deg, #F1F8E9, #C8E6C9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; transition: opacity 0.5s; }
+.opening-out { opacity: 0; }
+.opening-scene { position: relative; width: 300px; height: 260px; }
+.basket { position: absolute; left: 20px; bottom: 0; width: 260px; z-index: 2; }
+.basket-bounce { transform-origin: 50% 95%; animation: basketBounce 0.6s ease; }
+.falling-item { position: absolute; top: 126px; width: 30px; height: 38px; object-fit: contain; border-radius: 5px; z-index: 1;
+  left: calc(60px + var(--i) * 30px); opacity: 0;
+  animation: fallIn 0.7s cubic-bezier(0.4, 0, 0.9, 0.6) forwards; animation-delay: calc(0.15s + var(--i) * 0.20s); }
+.opening-brand { text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 0.6s, transform 0.6s; }
+.opening-brand.show { opacity: 1; transform: none; }
+.opening-brand img { width: 64px; height: 64px; margin: 0 auto 6px; animation: logoSpin 1.2s ease; }
+.opening-brand h1 { color: #1B5E20; font-size: 2.4rem; margin: 0; }
+.opening-brand p { color: #3E6B41; margin: 0; }
+
+@keyframes fallIn {
+  0% { transform: translateY(-420px) rotate(-18deg); opacity: 1; }
+  80% { transform: translateY(5px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+@keyframes basketBounce { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06, 0.94); } 70% { transform: scale(0.97, 1.04); } }
+@keyframes logoSpin { from { transform: rotate(-200deg) scale(0.2); } to { transform: rotate(0) scale(1); } }
+
+/* Animated green checkmark */
+.checkmark { width: 120px; height: 120px; margin-bottom: 16px; }
+.checkmark-circle { stroke: var(--primary); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 0.7s ease forwards; }
+.checkmark-tick { stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.4s 0.6s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Toast slide-in */
+.toast { animation: toastIn 0.3s ease; }
+@keyframes toastIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Cart badge pop */
+.badge { animation: pop 0.3s ease; }
+@keyframes pop { 0% { transform: scale(0.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .checkmark-circle, .checkmark-tick { stroke-dashoffset: 0; }
+}
